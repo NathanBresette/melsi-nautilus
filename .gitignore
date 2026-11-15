@@ -1,0 +1,6 @@
+results/
+.Rhistory
+.RData
+.DS_Store
+*.out
+*.err
