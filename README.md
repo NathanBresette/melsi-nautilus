@@ -14,6 +14,7 @@ MeLSI is my R package for testing group differences in microbiome data with a le
 | `slurm/` | The original Hellbender job scripts, kept for comparison |
 | `run_sim.sh` | Runs one simulation by index. Works with a SLURM array ID or a Kubernetes Indexed Job index |
 | `install_packages.R` | Installs the R packages the scripts need |
+| `Dockerfile`, `.dockerignore` | Build a container image with R 4.5, MeLSI, and the scripts baked in |
 
 ## Running one simulation
 
@@ -52,3 +53,9 @@ Each simulation used 1 CPU and 4 GB of memory on Hellbender (see `slurm/`), and 
 ## Citation
 
 Bresette N, Ericsson AC, Woods C, Lin A-L. MeLSI: Metric Learning for Statistical Inference in microbiome community composition analysis. mSystems. 2026. https://doi.org/10.1128/msystems.00407-26
+
+## Container image
+
+The `Dockerfile` starts from `bioconductor/bioconductor_docker:RELEASE_3_21-r-4.5.2` (R 4.5.2 plus Bioconductor, which the `microbiome` package needs), runs `install_packages.R`, and copies the scripts into `/app`. MeLSI is pinned to a fixed commit with the `MELSI_REF` build argument so every build installs the same version. Nautilus pods can't run `docker build`, so the image is built by GitLab CI/CD with Kaniko on NRP GitLab.
+
+Running the image with no arguments runs Table 1 simulation 1. A Kubernetes Indexed Job overrides the command with `./run_sim.sh table1` (or `table2`) and lets `JOB_COMPLETION_INDEX` choose the simulation.

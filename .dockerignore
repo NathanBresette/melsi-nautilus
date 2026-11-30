@@ -1,0 +1,9 @@
+.git
+.gitignore
+results/
+slurm/
+*.out
+*.err
+.Rhistory
+.RData
+.DS_Store
