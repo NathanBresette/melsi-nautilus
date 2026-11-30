@@ -10,7 +10,7 @@ spec:
   completions: 6
   parallelism: 6
   backoffLimitPerIndex: 2      # retry a failed simulation twice without failing the others
-  maxFailedIndexes: 10
+  maxFailedIndexes: 3          # must be <= completions; fail the test Job if half the conditions fail
   ttlSecondsAfterFinished: 86400
   template:
     spec:

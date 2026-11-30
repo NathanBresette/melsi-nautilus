@@ -13,8 +13,8 @@ spec:
       restartPolicy: Never
       containers:
         - name: combine
-          image: gitlab-registry.nrp-nautilus.io/nathan5504/melsi-nautilus:latest
-          imagePullPolicy: Always
+          image: gitlab-registry.nrp-nautilus.io/nathan5504/melsi-nautilus:46319c32   # pinned build (commit 46319c3), so every pod runs the same image
+          imagePullPolicy: IfNotPresent   # the tag never changes, so a node reuses its cached copy
           command: ["bash", "-c"]
           args:
             - |
