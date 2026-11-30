@@ -7,7 +7,7 @@ if (!requireNamespace("BiocManager", quietly = TRUE)) {
 }
 
 # BiocManager installs CRAN and Bioconductor packages (microbiome is Bioconductor)
-pkgs <- c("vegan", "GUniFrac", "ape", "remotes", "microbiome")
+pkgs <- c("vegan", "GUniFrac", "ape", "remotes", "microbiome", "sessioninfo")
 BiocManager::install(setdiff(pkgs, rownames(installed.packages())),
                      ask = FALSE, update = FALSE)
 
