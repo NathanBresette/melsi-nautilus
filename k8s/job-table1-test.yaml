@@ -1,5 +1,5 @@
 # Stage 1 test: Table 1 indexes 0-5 = simulations 1-6, one per condition (synthetic and Atlas1006 at n = 50, 100, 200).
-# Replace GITLAB_USERNAME with your NRP GitLab username before applying.
+# Replace nathan5504 with your NRP GitLab username before applying.
 # kubectl -n gp-engine-mizzou-dsa-cloud create -f k8s/job-table1-test.yaml
 apiVersion: batch/v1
 kind: Job
@@ -17,7 +17,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: melsi
-          image: gitlab-registry.nrp-nautilus.io/GITLAB_USERNAME/melsi-nautilus:latest
+          image: gitlab-registry.nrp-nautilus.io/nathan5504/melsi-nautilus:latest
           imagePullPolicy: Always
           command: ["./run_sim.sh", "table1"]   # run_sim.sh adds 1 to JOB_COMPLETION_INDEX
           env:
