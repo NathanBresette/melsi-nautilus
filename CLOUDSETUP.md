@@ -13,7 +13,7 @@ push to NRP GitLab -> CI/CD (Kaniko) builds the image -> GitLab Container Regist
 | Piece | Value |
 |---|---|
 | Namespace | `gp-engine-mizzou-dsa-cloud` |
-| Image | `gitlab-registry.nrp-nautilus.io/GITLAB_USERNAME/melsi-nautilus:latest` |
+| Image | `gitlab-registry.nrp-nautilus.io/nathan5504/melsi-nautilus:latest` (public, 1.61 GiB) |
 | PVC | `nbhtd-pv` (rook-cephfs, ReadWriteMany), mounted at `/data` |
 | Results | `/data/melsi-results/table1`, `/data/melsi-results/table2` |
 | Pod resources | 1 CPU, 4 GiB memory, no GPU (same as the Hellbender SLURM jobs) |
@@ -31,16 +31,19 @@ Nautilus pods can't run `docker build`, so the image is built by the pipeline in
 1. Create a **Public** project named `melsi-nautilus` on gitlab.nrp-nautilus.io. It has to be public because the Job manifests pull the image without registry credentials.
 2. Push the repo:
    ```bash
-   git remote add nautilus git@gitlab.nrp-nautilus.io:GITLAB_USERNAME/melsi-nautilus.git
+   git remote add nautilus ssh://git@gitlab-ssh.nrp-nautilus.io:30622/<your-username>/melsi-nautilus.git
    git push nautilus main
    ```
+   NRP GitLab takes SSH on `gitlab-ssh.nrp-nautilus.io` port 30622, not port 22 on `gitlab.nrp-nautilus.io`. The project page's **Code → Clone with SSH** shows the exact URL.
 3. The push starts the pipeline automatically. Watch it under **Build -> Pipelines**. The first build takes a while because the Bioconductor base image is large.
 4. When it passes, **Deploy -> Container Registry** shows the image tagged `latest` and with the short commit SHA. Use the SHA tag in the manifests if you want a run tied to one exact build.
 
 ## 2. Point the manifests at your image
 
+The manifests use my public image, so you can skip this step and run them as is. To run your own build instead:
+
 ```bash
-sed -i 's/GITLAB_USERNAME/<your-username>/' k8s/*.yaml
+sed -i 's#nathan5504/melsi-nautilus#<your-username>/melsi-nautilus#' k8s/*.yaml
 ```
 
 ## 3. Test with six simulations first
@@ -80,13 +83,29 @@ kubectl -n gp-engine-mizzou-dsa-cloud logs job/melsi-combine-nbhtd
 
 ## 6. Measure runtime and overhead
 
-- Simulation time: `elapsed_sec` in each `timing_<index>.csv`.
-- Scheduling and image pull overhead: compare each pod's creation time with its container start time:
-  ```bash
-  kubectl -n gp-engine-mizzou-dsa-cloud get pods -l job-name=melsi-table1-nbhtd -o json > pods_table1.json
-  ```
-  (`metadata.creationTimestamp` vs `status.containerStatuses[0].state.terminated.startedAt` / `finishedAt`)
-- Total wall-clock time: `kubectl get job` shows the Job's start and completion times.
+Save the pod records **before** the Jobs are cleaned up (`ttlSecondsAfterFinished` removes finished Jobs and their pods after 24 hours):
+
+```bash
+for t in table1 table2; do
+  kubectl -n gp-engine-mizzou-dsa-cloud get pods -l job-name=melsi-$t-nbhtd -o json > pods_$t.json
+  python3 analysis/pod_timing.py pods_$t.json > pod_timing_$t.csv
+done
+kubectl -n gp-engine-mizzou-dsa-cloud get jobs melsi-table1-nbhtd melsi-table2-nbhtd \
+  -o custom-columns=NAME:.metadata.name,START:.status.startTime,DONE:.status.completionTime,SUCCEEDED:.status.succeeded,FAILED:.status.failed
+```
+
+- `wait_sec` in `pod_timing_<table>.csv` = pod created → container started (scheduling plus image pull).
+- `run_sec` = container started → finished. `elapsed_sec` in each `timing_<index>.csv` on the PVC times only the `Rscript` call, so the gap between the two is R start-up.
+- Job wall-clock time = `DONE − START` from the `get jobs` command.
+
+### Copy the results off the PVC
+
+```bash
+kubectl -n gp-engine-mizzou-dsa-cloud create -f k8s/pod-results.yaml
+kubectl -n gp-engine-mizzou-dsa-cloud wait --for=condition=Ready pod/melsi-results-nbhtd
+kubectl -n gp-engine-mizzou-dsa-cloud cp melsi-results-nbhtd:/data/melsi-results ./melsi-results
+kubectl -n gp-engine-mizzou-dsa-cloud delete pod melsi-results-nbhtd
+```
 
 ## 7. Clean up
 
@@ -94,6 +113,7 @@ Finished Jobs delete themselves after 24 hours (`ttlSecondsAfterFinished`). To r
 
 ```bash
 kubectl -n gp-engine-mizzou-dsa-cloud delete job melsi-table1-nbhtd melsi-table2-nbhtd melsi-combine-nbhtd
+kubectl -n gp-engine-mizzou-dsa-cloud delete pod melsi-results-nbhtd --ignore-not-found
 ```
 
 Don't delete the PVC. It holds the results.

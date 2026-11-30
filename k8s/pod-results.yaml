@@ -1,0 +1,24 @@
+# Small helper pod that mounts the PVC so results can be listed and copied off it.
+# kubectl -n gp-engine-mizzou-dsa-cloud create -f k8s/pod-results.yaml
+# kubectl -n gp-engine-mizzou-dsa-cloud cp melsi-results-nbhtd:/data/melsi-results ./melsi-results
+# kubectl -n gp-engine-mizzou-dsa-cloud delete pod melsi-results-nbhtd
+apiVersion: v1
+kind: Pod
+metadata:
+  name: melsi-results-nbhtd
+spec:
+  restartPolicy: Never
+  containers:
+    - name: shell
+      image: ubuntu:24.04          # small image, so it starts fast; only needs ls, cat, and tar for kubectl cp
+      command: ["sleep", "3600"]   # exits on its own after an hour
+      resources:
+        requests: {cpu: "100m", memory: 256Mi}
+        limits: {cpu: "500m", memory: 512Mi}
+      volumeMounts:
+        - name: results
+          mountPath: /data
+  volumes:
+    - name: results
+      persistentVolumeClaim:
+        claimName: nbhtd-pv

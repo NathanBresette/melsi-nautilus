@@ -1,5 +1,5 @@
 # Table 2 (power): 450 simulations, 50 pods at a time.
-# Replace nathan5504 with your NRP GitLab username before applying.
+# The image is public, so this works as is. To use your own build, change nathan5504 to your NRP GitLab username.
 # kubectl -n gp-engine-mizzou-dsa-cloud create -f k8s/job-table2.yaml
 apiVersion: batch/v1
 kind: Job

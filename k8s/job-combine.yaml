@@ -1,5 +1,5 @@
 # Combines the per-simulation CSVs on the PVC into one table per study.
-# Run after the table Jobs finish. Replace nathan5504 first.
+# Run after the table Jobs finish. To use your own build, change nathan5504 to your NRP GitLab username.
 # kubectl -n gp-engine-mizzou-dsa-cloud create -f k8s/job-combine.yaml
 apiVersion: batch/v1
 kind: Job

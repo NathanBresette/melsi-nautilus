@@ -1,5 +1,5 @@
 # Stage 1 test: Table 1 indexes 0-5 = simulations 1-6, one per condition (synthetic and Atlas1006 at n = 50, 100, 200).
-# Replace nathan5504 with your NRP GitLab username before applying.
+# The image is public, so this works as is. To use your own build, change nathan5504 to your NRP GitLab username.
 # kubectl -n gp-engine-mizzou-dsa-cloud create -f k8s/job-table1-test.yaml
 apiVersion: batch/v1
 kind: Job
