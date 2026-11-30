@@ -14,6 +14,8 @@ MeLSI is my R package for testing group differences in microbiome data with a le
 | `slurm/` | The original Hellbender job scripts, kept for comparison |
 | `run_sim.sh` | Runs one simulation by index. Works with a SLURM array ID or a Kubernetes Indexed Job index |
 | `install_packages.R` | Installs the R packages the scripts need |
+| `k8s/` | Kubernetes Indexed Jobs for Tables 1 and 2, a 6-simulation test Job, and a combine Job |
+| `SETUP.md`, `CLOUDSETUP.md` | How to run locally and on Nautilus |
 | `Dockerfile`, `.dockerignore` | Build a container image with R 4.5, MeLSI, and the scripts baked in |
 
 ## Running one simulation

@@ -37,4 +37,13 @@ mkdir -p "$OUT_DIR"
 cd "$OUT_DIR"
 
 echo "table=$TABLE index=$INDEX of $TOTAL out=$OUT_DIR"
+
+# Time just the simulation (not scheduling or image pull), so it can be compared
+# with the pod timestamps Kubernetes records and with Hellbender's sacct times.
+START=$(date -u +%s)
+echo "start_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 Rscript "$REPO_DIR/simulations/$SCRIPT" "$INDEX" "$TOTAL"
+END=$(date -u +%s)
+echo "end_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ) elapsed_sec=$((END - START))"
+echo "table,index,host,start_epoch,end_epoch,elapsed_sec" > "timing_${INDEX}.csv"
+echo "$TABLE,$INDEX,$(hostname),$START,$END,$((END - START))" >> "timing_${INDEX}.csv"

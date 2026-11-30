@@ -1,0 +1,42 @@
+# Combines the per-simulation CSVs on the PVC into one table per study.
+# Run after the table Jobs finish. Replace GITLAB_USERNAME first.
+# kubectl -n gp-engine-mizzou-dsa-cloud create -f k8s/job-combine.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: melsi-combine-nbhtd
+spec:
+  backoffLimit: 1
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: combine
+          image: gitlab-registry.nrp-nautilus.io/GITLAB_USERNAME/melsi-nautilus:latest
+          imagePullPolicy: Always
+          command: ["bash", "-c"]
+          args:
+            - |
+              set -e
+              for t in table1 table2; do
+                if [ -d /data/melsi-results/$t ]; then
+                  cd /data/melsi-results/$t
+                  echo "== $t: $(ls ${t}_sim_*.csv 2>/dev/null | wc -l) files"
+                  Rscript /app/simulations/combine_${t}_results.R
+                fi
+              done
+          resources:
+            requests:
+              cpu: "1"
+              memory: 4Gi
+            limits:
+              cpu: "1"
+              memory: 4Gi
+          volumeMounts:
+            - name: results
+              mountPath: /data
+      volumes:
+        - name: results
+          persistentVolumeClaim:
+            claimName: nbhtd-pv

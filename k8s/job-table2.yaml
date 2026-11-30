@@ -1,0 +1,39 @@
+# Table 2 (power): 450 simulations, 50 pods at a time.
+# Replace GITLAB_USERNAME with your NRP GitLab username before applying.
+# kubectl -n gp-engine-mizzou-dsa-cloud create -f k8s/job-table2.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: melsi-table2-nbhtd
+spec:
+  completionMode: Indexed      # each pod gets JOB_COMPLETION_INDEX = 0..completions-1
+  completions: 450
+  parallelism: 50
+  backoffLimitPerIndex: 2      # retry a failed simulation twice without failing the others
+  maxFailedIndexes: 10
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: melsi
+          image: gitlab-registry.nrp-nautilus.io/GITLAB_USERNAME/melsi-nautilus:latest
+          imagePullPolicy: Always
+          command: ["./run_sim.sh", "table2"]   # run_sim.sh adds 1 to JOB_COMPLETION_INDEX
+          env:
+            - name: OUT_DIR
+              value: /data/melsi-results/table2   # one CSV per index, so pods never write the same file
+          resources:                   # same as the Hellbender SLURM jobs (1 CPU, 4 GB)
+            requests:
+              cpu: "1"
+              memory: 4Gi
+            limits:
+              cpu: "1"
+              memory: 4Gi
+          volumeMounts:
+            - name: results
+              mountPath: /data
+      volumes:
+        - name: results
+          persistentVolumeClaim:
+            claimName: nbhtd-pv
