@@ -1,0 +1,89 @@
+Name:             melsi-table2-nbhtd-38-s2jmv
+Namespace:        gp-engine-mizzou-dsa-cloud
+Priority:         0
+Service Account:  default
+Node:             pas.minn.net.internet2.edu/163.253.16.51
+Start Time:       Mon, 30 Nov 2026 22:29:34 +0000
+Labels:           batch.kubernetes.io/controller-uid=c4fa5dcb-a423-49d7-b830-2434b903b4ad
+                  batch.kubernetes.io/job-completion-index=38
+                  batch.kubernetes.io/job-name=melsi-table2-nbhtd
+                  controller-uid=c4fa5dcb-a423-49d7-b830-2434b903b4ad
+                  job-name=melsi-table2-nbhtd
+Annotations:      batch.kubernetes.io/job-completion-index: 38
+                  batch.kubernetes.io/job-index-failure-count: 0
+                  cni.projectcalico.org/containerID: ac45bb17ca23cd38c1cd3cea7c6530c926c8d5a9a949fd30c3acd85cceb4c578
+                  cni.projectcalico.org/podIP: 10.244.60.75/32
+                  cni.projectcalico.org/podIPs: 10.244.60.75/32,fdf0:17b3:c3ec:1f79:10:0:1:f05/128
+                  k8s.v1.cni.cncf.io/network-status:
+                    [{
+                        "name": "k8s-pod-network",
+                        "interface": "eth0",
+                        "ips": [
+                            "10.244.60.75",
+                            "fdf0:17b3:c3ec:1f79:10:0:1:f05"
+                        ],
+                        "mac": "ae:ed:89:9c:07:7b",
+                        "default": true,
+                        "dns": {}
+                    }]
+                  kubernetes.io/limit-ranger:
+                    LimitRanger plugin set: ephemeral-storage request for container melsi; ephemeral-storage limit for container melsi
+                  nrp.ai/username: REDACTED
+Status:           Pending
+IP:               10.244.60.75
+IPs:
+  IP:           10.244.60.75
+  IP:           fdf0:17b3:c3ec:1f79:10:0:1:f05
+Controlled By:  Job/melsi-table2-nbhtd
+Containers:
+  melsi:
+    Container ID:  
+    Image:         gitlab-registry.nrp-nautilus.io/nathan5504/melsi-nautilus:46319c32
+    Image ID:      
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      ./run_sim.sh
+      table2
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:                1
+      ephemeral-storage:  50Gi
+      memory:             4Gi
+    Requests:
+      cpu:                1
+      ephemeral-storage:  0
+      memory:             4Gi
+    Environment:
+      OUT_DIR:                 /data/melsi-results/table2
+      JOB_COMPLETION_INDEX:     (v1:metadata.labels['batch.kubernetes.io/job-completion-index'])
+      NVIDIA_VISIBLE_DEVICES:  void
+    Mounts:
+      /data from results (rw)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  results:
+    Type:        PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:   nbhtd-pv
+    ReadOnly:    false
+QoS Class:       Guaranteed
+Node-Selectors:  <none>
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+                 nvidia.com/gpu:PreferNoSchedule op=Exists
+Events:
+  Type     Reason   Age                     From     Message
+  ----     ------   ----                    ----     -------
+  Normal   Pulling  32m (x204 over 19h)     kubelet  spec.containers{melsi}: Pulling image "gitlab-registry.nrp-nautilus.io/nathan5504/melsi-nautilus:46319c32"
+  Warning  Failed   31m (x22 over 18h)      kubelet  spec.containers{melsi}: Failed to pull image "gitlab-registry.nrp-nautilus.io/nathan5504/melsi-nautilus:46319c32": failed to pull and unpack image "gitlab-registry.nrp-nautilus.io/nathan5504/melsi-nautilus:46319c32": failed to resolve image: failed to do request: Head "https://gitlab-registry.nrp-nautilus.io/v2/nathan5504/melsi-nautilus/manifests/46319c32": dial tcp 128.206.234.79:443: i/o timeout
+  Normal   BackOff  2m40s (x4629 over 19h)  kubelet  spec.containers{melsi}: Back-off pulling image "gitlab-registry.nrp-nautilus.io/nathan5504/melsi-nautilus:46319c32"
+  Warning  Failed   2m3s (x4632 over 19h)   kubelet  spec.containers{melsi}: Error: ImagePullBackOff

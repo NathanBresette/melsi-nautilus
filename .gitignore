@@ -1,4 +1,5 @@
-results/
+results/table1/
+results/table2/
 .Rhistory
 .RData
 .DS_Store

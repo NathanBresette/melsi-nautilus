@@ -1,0 +1,16 @@
+"table","Condition","Sample_Size","median_rscript_sec"
+"Table 1","Null Synthetic",50,19
+"Table 1","Null Real Shuffled",50,17
+"Table 2","Small",50,16
+"Table 2","Medium",50,16
+"Table 2","Large",50,17
+"Table 1","Null Synthetic",100,46
+"Table 1","Null Real Shuffled",100,32
+"Table 2","Small",100,43
+"Table 2","Medium",100,40
+"Table 2","Large",100,41
+"Table 1","Null Synthetic",200,144
+"Table 1","Null Real Shuffled",200,94
+"Table 2","Small",200,143
+"Table 2","Medium",200,140
+"Table 2","Large",200,142

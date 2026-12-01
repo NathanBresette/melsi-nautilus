@@ -16,6 +16,9 @@ MeLSI is my R package for testing group differences in microbiome data with a le
 | `install_packages.R` | Installs the R packages the scripts need |
 | `k8s/` | Kubernetes Indexed Jobs for Tables 1 and 2, a 6-simulation test Job, and a combine Job |
 | `SETUP.md`, `CLOUDSETUP.md` | How to run locally and on Nautilus |
+| `analysis/` | `pod_timing.py` (pod records to timing CSV) and `compare_results.R` (Nautilus vs Hellbender, figures) |
+| `reference/hellbender/` | The Hellbender results used in the paper |
+| `results/`, `evidence/` | My Nautilus run: outputs, comparison tables, figures, screenshots |
 | `Dockerfile`, `.dockerignore` | Build a container image with R 4.5, MeLSI, and the scripts baked in |
 
 ## Running one simulation
@@ -47,10 +50,21 @@ Each simulation used 1 CPU and 4 GB of memory on Hellbender (see `slurm/`), and 
 ## Status
 
 - [x] Scripts copied over and `run_sim.sh` tested on my laptop
-- [ ] Repo cloned into my PVC on Nautilus
-- [ ] Docker image with R and MeLSI
-- [ ] Indexed Job YAML for Table 1 and Table 2
-- [ ] Compare results and runtime with Hellbender
+- [x] Docker image with R and MeLSI, built by GitLab CI/CD (Kaniko) on NRP GitLab
+- [x] Indexed Job YAML for Table 1 and Table 2, run on Nautilus 30 Nov 2026 (1,050 simulations, 59 nodes, ~25 minutes)
+- [x] Results compared with Hellbender: identical (`results/tables/`, `results/figures/`)
+
+## Results
+
+| | |
+|---|---|
+| Simulations | 600 (Table 1) + 450 (Table 2), all succeeded |
+| Nodes used | 59 |
+| Wall-clock time | 24.6 min for both tables together (one stuck pod excluded, see CLOUDSETUP.md) |
+| Rscript time | 19.2 CPU-hours |
+| Match with Hellbender | every F statistic within 1e-11, every significance decision identical, both tables identical |
+
+Run outputs are in `results/nautilus/`, comparisons in `results/tables/`, figures in `results/figures/`, and screenshots in `evidence/screenshots/`.
 
 ## Citation
 

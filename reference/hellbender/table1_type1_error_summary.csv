@@ -1,0 +1,7 @@
+"Dataset_Type","Sample_Size","n_simulations","MeLSI_TypeI_Rate","Euclidean_TypeI_Rate","BrayCurtis_TypeI_Rate","Jaccard_TypeI_Rate","WeightedUniFrac_TypeI_Rate","UnweightedUniFrac_TypeI_Rate"
+"Null Synthetic",50,100,5,7,7,6,3,4
+"Null Synthetic",100,100,4,3,2,5,2,4
+"Null Synthetic",200,100,3,0,5,2,2,4
+"Null Real Shuffled",50,100,3,4,4,6,6,9
+"Null Real Shuffled",100,100,4,4,4,3,4,4
+"Null Real Shuffled",200,100,6,4,4,2,4,1

@@ -107,7 +107,29 @@ kubectl -n gp-engine-mizzou-dsa-cloud cp melsi-results-nbhtd:/data/melsi-results
 kubectl -n gp-engine-mizzou-dsa-cloud delete pod melsi-results-nbhtd
 ```
 
-## 7. Clean up
+## 7. Compare with the paper
+
+With the files from section 6 in `results/nautilus/` (my run is already there), run:
+
+```bash
+Rscript analysis/compare_results.R
+```
+
+It needs R with ggplot2 and patchwork (both are in the image). It writes `results/tables/` (Nautilus vs Hellbender rates, simulation-by-simulation F statistic match, runtime summaries) and `results/figures/`. The Hellbender results from the paper are in `reference/hellbender/`.
+
+## What happened in my run (30 Nov 2026)
+
+- 1,050 simulations, 59 nodes, about 25 minutes of wall-clock time for both tables together, 19.2 CPU-hours of `Rscript` time.
+- Every PERMANOVA and MeLSI F statistic matched the Hellbender run to within 1e-11, so both tables are identical to the paper's.
+- Most pods started within a few seconds, but the first pull of the 1.61 GiB image on a new node took up to about 23 minutes.
+- **Stuck index:** Table 2 index 39 sat in `ImagePullBackOff` for 19 hours on a node that could not reach the registry (`dial tcp ...:443: i/o timeout`). An image pull error doesn't count as a pod failure, so `backoffLimitPerIndex` never retried it somewhere else. Deleting the pod fixed it: the replacement landed on a node with the image cached and finished in 28 seconds. Watch for this with:
+  ```bash
+  kubectl -n gp-engine-mizzou-dsa-cloud get pods -l job-name=melsi-table2-nbhtd | grep -v Completed
+  ```
+  If I ran this again I would add `activeDeadlineSeconds` to the pod template (for example 1800), so a pod stuck pulling for 30 minutes fails and gets retried on another node automatically. I would also try a smaller base image.
+- `maxFailedIndexes` has to be less than or equal to `completions`, or the API rejects the Job.
+
+## 8. Clean up
 
 Finished Jobs delete themselves after 24 hours (`ttlSecondsAfterFinished`). To remove them sooner:
 

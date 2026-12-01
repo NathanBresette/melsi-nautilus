@@ -1,0 +1,4 @@
+"set","nodes","makespan_min","pod_records","cpu_hours_pods","median_wait_sec","p90_wait_sec","max_wait_sec","median_run_sec","p90_run_sec","median_rscript_sec","speedup_vs_serial"
+"table1",47,24.6,585,10.24,3,15.6,1376,43,142.6,43,25
+"table2",57,23.2,437,8.61,3,86.2000000000001,1377,42,151.4,42,22.3
+"both",59,24.6,1022,18.85,3,24.8,1377,43,145,43,46.1

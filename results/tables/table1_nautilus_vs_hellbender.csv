@@ -1,0 +1,37 @@
+"Dataset_Type","Sample_Size","method","n_sims_nautilus","rate_nautilus","n_sims_hellbender","rate_hellbender","diff_pp","within_binomial_95"
+"Null Real Shuffled",50,"MeLSI",100,3,100,3,0,TRUE
+"Null Real Shuffled",50,"Euclidean",100,4,100,4,0,TRUE
+"Null Real Shuffled",50,"BrayCurtis",100,4,100,4,0,TRUE
+"Null Real Shuffled",50,"Jaccard",100,6,100,6,0,TRUE
+"Null Real Shuffled",50,"WeightedUniFrac",100,6,100,6,0,TRUE
+"Null Real Shuffled",50,"UnweightedUniFrac",100,9,100,9,0,TRUE
+"Null Real Shuffled",100,"MeLSI",100,4,100,4,0,TRUE
+"Null Real Shuffled",100,"Euclidean",100,4,100,4,0,TRUE
+"Null Real Shuffled",100,"BrayCurtis",100,4,100,4,0,TRUE
+"Null Real Shuffled",100,"Jaccard",100,3,100,3,0,TRUE
+"Null Real Shuffled",100,"WeightedUniFrac",100,4,100,4,0,TRUE
+"Null Real Shuffled",100,"UnweightedUniFrac",100,4,100,4,0,TRUE
+"Null Real Shuffled",200,"MeLSI",100,6,100,6,0,TRUE
+"Null Real Shuffled",200,"Euclidean",100,4,100,4,0,TRUE
+"Null Real Shuffled",200,"BrayCurtis",100,4,100,4,0,TRUE
+"Null Real Shuffled",200,"Jaccard",100,2,100,2,0,TRUE
+"Null Real Shuffled",200,"WeightedUniFrac",100,4,100,4,0,TRUE
+"Null Real Shuffled",200,"UnweightedUniFrac",100,1,100,1,0,TRUE
+"Null Synthetic",50,"MeLSI",100,5,100,5,0,TRUE
+"Null Synthetic",50,"Euclidean",100,7,100,7,8.88178419700125e-16,TRUE
+"Null Synthetic",50,"BrayCurtis",100,7,100,7,8.88178419700125e-16,TRUE
+"Null Synthetic",50,"Jaccard",100,6,100,6,0,TRUE
+"Null Synthetic",50,"WeightedUniFrac",100,3,100,3,0,TRUE
+"Null Synthetic",50,"UnweightedUniFrac",100,4,100,4,0,TRUE
+"Null Synthetic",100,"MeLSI",100,4,100,4,0,TRUE
+"Null Synthetic",100,"Euclidean",100,3,100,3,0,TRUE
+"Null Synthetic",100,"BrayCurtis",100,2,100,2,0,TRUE
+"Null Synthetic",100,"Jaccard",100,5,100,5,0,TRUE
+"Null Synthetic",100,"WeightedUniFrac",100,2,100,2,0,TRUE
+"Null Synthetic",100,"UnweightedUniFrac",100,4,100,4,0,TRUE
+"Null Synthetic",200,"MeLSI",100,3,100,3,0,TRUE
+"Null Synthetic",200,"Euclidean",100,0,100,0,0,TRUE
+"Null Synthetic",200,"BrayCurtis",100,5,100,5,0,TRUE
+"Null Synthetic",200,"Jaccard",100,2,100,2,0,TRUE
+"Null Synthetic",200,"WeightedUniFrac",100,2,100,2,0,TRUE
+"Null Synthetic",200,"UnweightedUniFrac",100,4,100,4,0,TRUE

@@ -1,0 +1,13 @@
+"table","matched_sims","stat","identical_to_6dp","max_abs_diff","same_decision"
+"Table 1",300,"MeLSI_F",1,3.02002867158535e-12,1
+"Table 1",300,"Euclidean_F",1,1.02140518265514e-14,1
+"Table 1",300,"BrayCurtis_F",1,1.02140518265514e-14,1
+"Table 1",300,"Jaccard_F",1,1.02140518265514e-14,1
+"Table 1",300,"WeightedUniFrac_F",1,1.02140518265514e-14,1
+"Table 1",300,"UnweightedUniFrac_F",1,2.04281036531029e-14,1
+"Table 2",450,"MeLSI_F",1,2.35012009852653e-12,1
+"Table 2",450,"Euclidean_F",1,9.99200722162641e-15,1
+"Table 2",450,"BrayCurtis_F",1,1.06581410364015e-14,1
+"Table 2",450,"Jaccard_F",1,9.99200722162641e-15,1
+"Table 2",450,"WeightedUniFrac_F",1,1.02140518265514e-14,1
+"Table 2",450,"UnweightedUniFrac_F",1,9.99200722162641e-15,1
